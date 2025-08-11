@@ -1,9 +1,9 @@
 import {MIN_FOLLOWERS, MIN_FOLLOWING, PLUS_FOLLOWERS, PLUS_FOLLOWING} from "../actions/userAction.js";
-// type State:{
-//         followers: number,
-//         following: number
-//     }
-export const statsReducer = (state, action) => {
+const defaultState = {
+        followers: 0,
+        following: 0
+    }
+export const statsReducer = (state = defaultState, action) => {
     switch (action.type) {
         case PLUS_FOLLOWERS:
             return {...state, followers: action.payload || state.followers};
