@@ -18,17 +18,13 @@ const Stats = () => {
                <div onClick={() => dispatch(plusFollowers(followers +1))}
                     onContextMenu={e =>{
                         e.preventDefault();
-                        if (followers >= 0) {
-                            dispatch(minusFollowers(followers -1));
-               }
+                        dispatch(minusFollowers(followers-1));
                     }}
                         >Followers: {followers}</div>
                 <div onClick={() => dispatch(plusFollowing( following+1))}
                 onContextMenu={e =>{
                     e.preventDefault();
-                    if (following >= 0){
-                        dispatch(minusFollowing(following -1));
-                    }
+                    dispatch(minusFollowing(following-1));
                 }}
                 >Following: {following}</div>
             </div>
