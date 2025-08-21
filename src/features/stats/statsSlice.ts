@@ -1,19 +1,28 @@
 import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
-
-interface statsState
-{
-    followers: number,
-    following: number
+import {StatsType} from "../../utils/constants.ts";
+// interface statsState
+// {
+//     followers: number,
+//     following: number
+// }
+// const initialState: statsState = {
+//     followers: 0,
+//     following: 0,
+// };
+interface StatsPayload {
+    // statsType: 'following' | 'followers';
+    // sum: number;
+    statsType: StatsType;
+    sum: number;
 }
-const initialState: statsState = {
-    followers: 0,
-    following: 0,
-};
 const statsSlice = createSlice({
     name: 'state',
-    initialState,
+    initialState:{
+        followers: 0,
+        following: 0
+    },
     reducers: {
-        changeStats(state, action:PayloadAction<{statsType: keyof statsState; sum: number }>) {
+        changeStats(state, action:PayloadAction<StatsPayload>) {
             const {statsType, sum} =  action.payload;
             const res = state[statsType] + sum;
              state[statsType]= res >= 0 ? res : 0;

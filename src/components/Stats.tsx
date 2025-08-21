@@ -1,6 +1,7 @@
 import Avatar from "./Avatar.tsx";
 import {changeStats} from "../features/stats/statsSlice.ts";
 import {useAppDispatch, useAppSelector} from "../app/hooks.ts";
+import {StatsType} from "../utils/constants.ts";
 
 const Stats = () => {
     const {followers, following} = useAppSelector(state => state.stats);
@@ -15,17 +16,17 @@ const Stats = () => {
             </div>
             <div className={'stats'}>
                 <div
-                    onClick={() => dispatch(changeStats({statsType: 'followers', sum: 1}))}
+                    onClick={() => dispatch(changeStats({statsType:StatsType.FOLLOWERS, sum: 1}))}
                     onContextMenu={(e) => {
                         e.preventDefault();
-                        dispatch(changeStats({statsType: 'followers',sum: -1}));
+                        dispatch(changeStats({statsType:StatsType.FOLLOWERS,sum: -1}));
                     }}
                 >Followers: {followers}</div>
                 <div
-                    onClick={() => dispatch(changeStats({statsType: 'following',sum: 1}))}
+                    onClick={() => dispatch(changeStats({statsType: StatsType.FOLLOWING,sum: 1}))}
                     onContextMenu={(e) => {
                         e.preventDefault();
-                        dispatch(changeStats({statsType: 'following', sum: -1}));
+                        dispatch(changeStats({statsType: StatsType.FOLLOWING, sum: -1}));
                     }}
                 >Following: {following}</div>
             </div>
